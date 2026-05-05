@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Reservation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚂 Railway Reservation System</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('search', event)">Search Trains</button>
+            <button class="tab-btn" onclick="showTab('book', event)">Book Ticket</button>
+            <button class="tab-btn" onclick="showTab('bookings', event)">My Bookings</button>
+        </nav>
+
+        <!-- Search Trains Tab -->
+        <div id="search" class="tab-content active">
+            <div class="search-form">
+                <h2>Search Trains</h2>
+                <div class="form-group">
+                    <label for="source">From Station:</label>
+                    <select id="source" required>
+                        <option value="">Select source station</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="destination">To Station:</label>
+                    <select id="destination" required>
+                        <option value="">Select destination station</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="travelDate">Travel Date:</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+                <button onclick="searchTrains()" class="btn-primary">Search Trains</button>
+            </div>
+
+            <div id="trainResults" class="results"></div>
+        </div>
+
+        <!-- Book Ticket Tab -->
+        <div id="book" class="tab-content">
+            <div class="booking-form">
+                <h2>Book Ticket</h2>
+                <div class="form-group">
+                    <label for="bookTrainId">Train ID:</label>
+                    <input type="number" id="bookTrainId" placeholder="Enter train ID from search results" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookTravelDate">Travel Date:</label>
+                    <input type="date" id="bookTravelDate" required>
+                </div>
+                <h3>Passenger Details</h3>
+                <div class="form-group">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                     <!--<option value="Other">Other</option>-->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <button onclick="bookTicket()" class="btn-primary">Confirm Booking</button>
+            </div>
+        </div>
+
+        <!-- My Bookings Tab -->
+        <div id="bookings" class="tab-content">
+            <h2>My Bookings</h2>
+            <button onclick="loadBookings()" class="btn-secondary">Refresh Bookings</button>
+            <div id="bookingsList" class="results"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
